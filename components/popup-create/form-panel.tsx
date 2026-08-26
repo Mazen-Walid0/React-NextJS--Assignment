@@ -76,21 +76,24 @@ function TextInput({
   return (
     <div className="w-full">
       <div
-        className={`flex h-[52px] items-center rounded-lg border bg-white px-4 transition-colors duration-300 ease-soft [direction:ltr] ${fieldBorder(error)}`}
+        className={`relative flex h-[52px] items-center rounded-lg border bg-white transition-colors duration-300 ease-soft ${fieldBorder(error)}`}
       >
         {maxLength ? (
-          <span className="shrink-0 text-[15px] text-[#bdbdbd]">
+          <span className="pointer-events-none absolute top-1/2 left-4 z-10 -translate-y-1/2 text-[15px] text-[#bdbdbd]">
             {value.length}/{maxLength}
           </span>
         ) : null}
         <input
           type={type}
+          dir="rtl"
           value={value}
           placeholder={placeholder}
           maxLength={maxLength}
           min={type === "number" ? 0 : undefined}
           onChange={(e) => onChange(e.target.value)}
-          className="min-w-0 flex-1 border-0 bg-transparent text-right text-[15px] text-[#1e293b] outline-none placeholder:text-[#bdbdbd]"
+          className={`h-full w-full border-0 bg-transparent px-4 text-right text-[15px] text-[#1e293b] outline-none placeholder:text-[#bdbdbd] ${
+            maxLength ? "pl-16" : ""
+          }`}
         />
       </div>
       <FieldError message={error} />
@@ -112,18 +115,21 @@ function TextArea({
   return (
     <div className="w-full">
       <div
-        className={`flex min-h-[84px] items-start rounded-lg border bg-white p-4 transition-colors duration-300 ease-soft [direction:ltr] ${fieldBorder(error)}`}
+        className={`relative flex min-h-[84px] items-start rounded-lg border bg-white transition-colors duration-300 ease-soft ${fieldBorder(error)}`}
       >
         {maxLength ? (
-          <span className="shrink-0 text-[15px] text-[#bdbdbd]">
+          <span className="pointer-events-none absolute top-4 left-4 z-10 text-[15px] text-[#bdbdbd]">
             {value.length}/{maxLength}
           </span>
         ) : null}
         <textarea
+          dir="rtl"
           value={value}
           maxLength={maxLength}
           onChange={(e) => onChange(e.target.value)}
-          className="min-h-[52px] min-w-0 flex-1 resize-none border-0 bg-transparent text-right text-[15px] text-[#1e293b] outline-none placeholder:text-[#bdbdbd]"
+          className={`min-h-[84px] w-full resize-none border-0 bg-transparent p-4 text-right text-[15px] text-[#1e293b] outline-none placeholder:text-[#bdbdbd] ${
+            maxLength ? "pl-16" : ""
+          }`}
         />
       </div>
       <FieldError message={error} />
@@ -544,7 +550,7 @@ export function FormPanel({
   return (
     <div
       ref={formRef}
-      className={`flex w-full flex-col gap-12 p-4 min-[950px]:min-w-0 min-[950px]:flex-1 min-[950px]:p-[18px] lg:max-w-[528px] ${className}`}
+      className={`w-full flex-col gap-12 p-4 min-[950px]:min-w-0 min-[950px]:flex-1 min-[950px]:p-[18px] lg:max-w-[528px] ${className}`}
     >
       <div className="flex w-full flex-col items-center gap-[18px]">
         <div className="w-full max-w-[470px] rounded-lg bg-[#f9f9f9] p-4">

@@ -76,20 +76,18 @@ export function PopupCreatePage({
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-[10px] bg-[#f9f9f9] max-md:gap-[10px] md:gap-6 md:pt-[10px]">
+    <div className="flex flex-col gap-[10px] bg-[#f9f9f9] max-[949px]:flex-none min-[950px]:flex-1 min-[950px]:gap-6 min-[950px]:pt-[10px]">
       <div className="w-full px-4 md:px-[38px]">
         <Breadcrumb mode={mode} />
       </div>
       <MobileTabs activeTab={mobileTab} onChange={setMobileTab} />
 
-      <div className="mx-4 flex flex-1 flex-col pb-0 md:mx-[38px]">
+      <div className="mx-4 flex flex-col pb-0 max-[949px]:flex-none md:mx-[38px] min-[950px]:flex-1">
         <div className="relative rounded-lg bg-white [direction:ltr] min-[950px]:flex min-[950px]:items-start min-[950px]:justify-between min-[950px]:gap-4">
           <PreviewPanel
             data={formData}
-            className={`transition-[opacity,transform,visibility] duration-[400ms] ease-soft min-[950px]:relative min-[950px]:min-w-0 min-[950px]:flex-1 min-[950px]:translate-y-0 min-[950px]:opacity-100 min-[950px]:visible min-[950px]:pointer-events-auto lg:max-w-none ${
-              mobileTab === "preview"
-                ? "relative flex translate-y-0 opacity-100 visible"
-                : "pointer-events-none absolute inset-x-0 top-0 flex -translate-y-1 opacity-0 invisible max-[949px]:z-0 min-[950px]:relative min-[950px]:flex"
+            className={`min-[950px]:relative min-[950px]:min-w-0 min-[950px]:flex-1 lg:max-w-none ${
+              mobileTab === "preview" ? "flex" : "hidden min-[950px]:flex"
             }`}
           />
           <FormPanel
@@ -98,10 +96,8 @@ export function PopupCreatePage({
             onSave={handleSave}
             onCancel={handleCancel}
             saving={saving}
-            className={`transition-[opacity,transform,visibility] duration-[400ms] ease-soft min-[950px]:relative min-[950px]:min-w-0 min-[950px]:flex-1 min-[950px]:translate-y-0 min-[950px]:opacity-100 min-[950px]:visible min-[950px]:pointer-events-auto ${
-              mobileTab === "data"
-                ? "relative flex translate-y-0 opacity-100 visible"
-                : "pointer-events-none absolute inset-x-0 top-0 flex -translate-y-1 opacity-0 invisible max-[949px]:z-0 min-[950px]:relative min-[950px]:flex"
+            className={`min-[950px]:relative min-[950px]:min-w-0 min-[950px]:flex-1 ${
+              mobileTab === "data" ? "flex" : "hidden min-[950px]:flex"
             }`}
           />
         </div>

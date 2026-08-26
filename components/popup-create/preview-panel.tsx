@@ -204,7 +204,7 @@ function AppPopupPhone({ data }: { data: PopupFormData }) {
 export function PreviewPanel({ data, className = "" }: PreviewPanelProps) {
   return (
     <div
-      className={`flex min-w-0 flex-1 items-center overflow-clip px-4 pb-12 pt-9 max-[949px]:justify-center min-[950px]:px-6 min-[950px]:pb-12 min-[950px]:pt-9 lg:px-[68px] lg:pb-[109px] ${className}`}
+      className={`min-w-0 items-center overflow-clip px-4 pb-12 pt-9 max-[949px]:justify-center max-[949px]:flex-none min-[950px]:min-w-0 min-[950px]:flex-1 min-[950px]:px-6 min-[950px]:pb-12 min-[950px]:pt-9 lg:px-[68px] lg:pb-[109px] ${className}`}
     >
       <div className="flex flex-col items-center justify-center gap-12 md:items-start md:gap-8 lg:gap-[147px]">
         <LockScreenPhone data={data} />
