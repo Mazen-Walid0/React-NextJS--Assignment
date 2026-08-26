@@ -146,7 +146,7 @@ function RadioOption({
       {checked ? (
         <Image src="/popup/radio-checked.svg" alt="" width={14} height={14} />
       ) : (
-        <span className="size-[14px] rounded-full border border-[#c7c7c7]" />
+        <Image src="/popup/radio-unchecked.svg" alt="" width={14} height={14} />
       )}
     </button>
   );

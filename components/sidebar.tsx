@@ -19,10 +19,16 @@ type MenuItemProps = {
   onClick?: () => void;
 };
 
+function isPopupCircleIcon(icon: string) {
+  return icon.includes("popup-with-notification-circle") || icon.includes("popup-active");
+}
+
 function MenuItem({ label, icon, active, locked, href, onClick }: MenuItemProps) {
   const className = `relative flex min-h-[42px] w-full items-center gap-3 rounded-lg border-0 px-4 py-[9px] text-sm leading-5 text-[#1e293b] no-underline ${
     active ? "bg-[#6f008a] text-white" : "bg-transparent"
   } ${locked ? "overflow-hidden" : ""}`;
+  const isCircle = isPopupCircleIcon(icon);
+  const iconSize = isCircle ? 9 : 24;
 
   const content = (
     <>
@@ -32,7 +38,13 @@ function MenuItem({ label, icon, active, locked, href, onClick }: MenuItemProps)
         </span>
       )}
       <span className="flex h-6 w-6 shrink-0 items-center justify-center">
-        <Image src={icon} alt="" width={24} height={24} className="block h-6 w-6" />
+        <Image
+          src={icon}
+          alt=""
+          width={iconSize}
+          height={iconSize}
+          className={isCircle ? "block h-[9px] w-[9px]" : "block h-6 w-6"}
+        />
       </span>
       <span className="flex-1 text-right">{label}</span>
     </>
@@ -74,7 +86,7 @@ function ExpandableItem({ label, icon, open, onToggle }: ExpandableItemProps) {
       <span className="flex-1 text-right">{label}</span>
       <span className="mr-auto flex h-3 w-3 shrink-0 items-center justify-center">
         <Image
-          src={open ? "/sidebar/arrow-up.svg" : "/sidebar/arrow-down.svg"}
+          src={open ? "/icons/popup_arrow-.svg" : "/icons/Customising-the-app-interface.svg_arrow.svg"}
           alt=""
           width={12}
           height={12}
@@ -112,14 +124,14 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
               href="#"
               className="flex w-[93px] items-center justify-center gap-1.5 rounded bg-white p-1 text-xs leading-4 text-[#1e293b] no-underline"
             >
-              <Image src="/sidebar/android.svg" alt="" width={18} height={18} className="block h-[18px] w-[18px] shrink-0" />
+              <Image src="/icons/android.svg" alt="" width={18} height={18} className="block h-[18px] w-[18px] shrink-0" />
               <span>حمل أندرويد</span>
             </a>
             <a
               href="#"
               className="flex w-[93px] items-center justify-center gap-1.5 rounded bg-white p-1 text-xs leading-4 text-[#1e293b] no-underline"
             >
-              <Image src="/sidebar/ios.svg" alt="" width={18} height={18} className="block h-[18px] w-[18px] shrink-0" />
+              <Image src="/icons/ios.svg" alt="" width={18} height={18} className="block h-[18px] w-[18px] shrink-0" />
               <span>حمل iOS</span>
             </a>
           </div>
@@ -131,11 +143,11 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           </p>
           <div className="flex flex-col gap-1">
             <p className="m-0 flex items-center justify-center gap-1 rounded border border-[#eeeeee]/90 p-[5px] text-xs leading-4 text-[#416e52]">
-              <Image src="/sidebar/calendar-start.svg" alt="" width={12} height={12} className="block h-3 w-3 shrink-0" />
+              <Image src="/icons/subscription-start.svg" alt="" width={12} height={12} className="block h-3 w-3 shrink-0" />
               <span>بداية الاشتراك 17/01/2024</span>
             </p>
             <p className="m-0 flex items-center justify-center gap-1 rounded border border-[#eeeeee]/90 p-[5px] text-xs leading-4 text-[#9d4138]">
-              <Image src="/sidebar/calendar-end.svg" alt="" width={12} height={12} className="block h-3 w-3 shrink-0" />
+              <Image src="/icons/subscription-end.svg" alt="" width={12} height={12} className="block h-3 w-3 shrink-0" />
               <span>نهاية الاشتراك 17/01/2024</span>
             </p>
           </div>
@@ -143,16 +155,16 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
         <nav className="flex flex-col gap-[19px] border-t border-[#eeeeee]/90 pt-4">
           <MenuItem label="استكشف" icon="/sidebar/explore.svg" onClick={onClose} />
-          <MenuItem label="طلب انشاء تطبيق" icon="/sidebar/app-request.svg" onClick={onClose} />
+          <MenuItem label="طلب انشاء تطبيق" icon="/icons/fluent_home-48-regular.svg" onClick={onClose} />
 
           <ExpandableItem
             label="تخصيص واجهة التطبيق"
-            icon="/sidebar/customize.svg"
+            icon="/icons/Customising-the-app-interface.svg"
             open={customizeOpen}
             onToggle={() => setCustomizeOpen(!customizeOpen)}
           />
 
-          <MenuItem label="السلات المتروكة" icon="/sidebar/abandoned-cart.svg" onClick={onClose} />
+          <MenuItem label="السلات المتروكة" icon="/icons/proicons_cart.svg" onClick={onClose} />
           <MenuItem label="الإشعارات" icon="/sidebar/notifications.svg" onClick={onClose} />
           <MenuItem
             label="إشعارات حالات الطلبات"
@@ -160,14 +172,14 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             locked
             onClick={onClose}
           />
-          <MenuItem label="الطلبات" icon="/sidebar/orders.svg" onClick={onClose} />
-          <MenuItem label="تحديث بيانات التطبيق" icon="/sidebar/edit.svg" onClick={onClose} />
-          <MenuItem label="الخدمات والربط" icon="/sidebar/services.svg" locked onClick={onClose} />
+          <MenuItem label="الطلبات" icon="/icons/proicons_cart.svg" onClick={onClose} />
+          <MenuItem label="تحديث بيانات التطبيق" icon="/icons/pencil-edit-01.svg" onClick={onClose} />
+          <MenuItem label="الخدمات والربط" icon="/icons/link-04.svg" locked onClick={onClose} />
 
           <div className="flex flex-col gap-[19px]">
             <ExpandableItem
               label="البوب اب"
-              icon="/sidebar/popup.svg"
+              icon="/icons/popup.svg"
               open={popupOpen}
               onToggle={() => setPopupOpen(!popupOpen)}
             />
@@ -177,14 +189,14 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                 <div className="flex flex-col gap-[19px] pt-[19px]">
                   <MenuItem
                     label="البوب اب مع إشعار"
-                    icon="/sidebar/popup-active.svg"
+                    icon={isPopupList ? "/sidebar/popup-active.svg" : "/icons/popup-with-notification-circle.svg"}
                     active={isPopupList}
                     href="/"
                     onClick={onClose}
                   />
                   <MenuItem
                     label="البوب اب بدون إشعار"
-                    icon="/sidebar/popup-inactive.svg"
+                    icon="/icons/popup-with-notification-circle.svg"
                     locked
                     onClick={onClose}
                   />
